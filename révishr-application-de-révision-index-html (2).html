@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RévisHR — Marketing</title>
+<meta name="theme-color" content="#0f8b8d">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{
+  --ivoire:#faf7ef;
+  --carte:#ffffff;
+  --encre:#2b2b2b;
+  --orange:#f77f00;
+  --orange-clair:#ffe3c2;
+  --canard:#0f8b8d;
+  --canard-clair:#d8efef;
+  --vert:#2f9e44;
+  --rouge:#d62828;
+  --gris:#8a8a80;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--ivoire);
+  color:var(--encre);
+  line-height:1.55;
+  font-size:17px;
+  padding-bottom:70px;
+}
+/* ---------- Barre supérieure ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:var(--canard);
+  color:#fff;
+  padding:12px 16px;
+  border-bottom-left-radius:18px;border-bottom-right-radius:18px;
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+.topbar h1{font-size:1.3rem;display:flex;align-items:center;gap:8px}
+.topbar .sous{font-size:.85rem;opacity:.9;margin-top:2px}
+.logo-picto{width:26px;height:26px;flex:none}
+/* ---------- Vue accueil ---------- */
+.view{padding:14px;max-width:640px;margin:0 auto}
+.progress-wrap{background:var(--canard-clair);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.progress-wrap .lbl{font-size:.9rem;font-weight:600;color:var(--canard)}
+.progress-track{background:#fff;border-radius:99px;height:14px;margin-top:8px;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg,var(--canard),var(--orange));height:100%;width:0;border-radius:99px;transition:width .4s}
+.theme-titre{font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:18px 4px 8px;color:var(--gris)}
+.chap-card{
+  background:var(--carte);border-radius:18px;padding:16px;margin-bottom:14px;
+  border-left:8px solid var(--canard);
+  box-shadow:0 2px 6px rgba(0,0,0,.06);
+  display:flex;gap:14px;align-items:center;
+}
+.chap-card .info{flex:1;min-width:0}
+.chap-card h2{font-size:1.05rem;line-height:1.3}
+.chap-card .mini-prog{font-size:.8rem;color:var(--gris);margin-top:6px}
+.badge-ok{
+  display:inline-block;background:var(--vert);color:#fff;border-radius:99px;
+  font-size:.72rem;padding:2px 10px;margin-top:6px;font-weight:700;
+}
+.btn{
+  border:none;border-radius:14px;cursor:pointer;font-weight:700;
+  font-family:inherit;font-size:1rem;padding:14px 18px;min-height:52px;
+  transition:transform .1s;
+}
+.btn:active{transform:scale(.97)}
+.btn-principal{background:var(--orange);color:#fff;width:100%}
+.btn-retour{background:var(--canard);color:#fff;display:inline-flex;align-items:center;gap:6px;margin-bottom:12px}
+/* ---------- Onglets ---------- */
+.tabs{
+  display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex:none;background:#fff;border:2px solid var(--canard);color:var(--canard);
+  border-radius:99px;padding:10px 16px;font-weight:700;font-family:inherit;
+  font-size:.92rem;cursor:pointer;min-height:44px;
+}
+.tab-btn.actif{background:var(--canard);color:#fff}
+/* ---------- Contenu cours ---------- */
+.panneau{display:none}
+.panneau.visible{display:block;animation:apparait .25s}
+@keyframes apparait{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.intro-cours{
+  background:var(--canard-clair);border-radius:14px;padding:12px 14px;
+  font-size:.95rem;margin-bottom:14px;
+}
+.section-cours{
+  background:var(--carte);border-radius:18px;padding:16px;margin-bottom:14px;
+  box-shadow:0 2px 6px rgba(0,0,0,.06);
+}
+.section-cours h3{
+  font-size:1.05rem;color:var(--canard);margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.illu{width:100%;height:auto;display:block;margin:10px 0;border-radius:12px;background:var(--ivoire)}
+.table-wrap{overflow-x:auto;border:1px solid #e7e2d4;border-radius:12px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:.85rem}
+th{background:var(--canard);color:#fff;padding:8px;text-align:left}
+td{padding:8px;border-top:1px solid #eee7d8;vertical-align:top}
+tr:nth-child(even) td{background:#fbf9f2}
+.encadre-formule{
+  border:2px solid var(--orange);border-radius:12px;background:var(--orange-clair);
+  padding:10px 14px;margin:12px 0;font-weight:600;
+}
+.retenir{
+  background:var(--carte);border:3px solid var(--orange);border-radius:18px;
+  padding:16px;margin:14px 0;box-shadow:0 2px 6px rgba(0,0,0,.06);
+}
+.retenir h3{color:var(--orange);margin-bottom:10px;font-size:1.05rem}
+.retenir li{margin:8px 0 8px 20px}
+/* ---------- Cas BAC ---------- */
+.doc{
+  background:var(--carte);border-radius:18px;padding:16px;margin-bottom:14px;
+  border-left:6px solid var(--canard);box-shadow:0 2px 6px rgba(0,0,0,.06);
+}
+.doc h4{font-size:.95rem;color:var(--canard);margin-bottom:8px}
+.doc .doc-titre{font-weight:800;margin-bottom:4px}
+.quest{
+  background:var(--carte);border-radius:18px;padding:16px;margin-bottom:14px;
+  box-shadow:0 2px 6px rgba(0,0,0,.06);
+}
+.quest .pts{color:var(--orange);font-weight:800;font-size:.85rem}
+.quest p{margin:8px 0}
+.btn-corr{background:var(--canard);color:#fff;margin-top:8px}
+.corrige{
+  display:none;background:var(--canard-clair);border-radius:12px;
+  padding:12px;margin-top:10px;font-size:.92rem;
+}
+.corrige.visible{display:block}
+/* ---------- QCM / Vrai-Faux ---------- */
+.q-bloc{
+  background:var(--carte);border-radius:18px;padding:16px;margin-bottom:14px;
+  box-shadow:0 2px 6px rgba(0,0,0,.06);
+}
+.q-bloc .q-num{color:var(--canard);font-weight:800;font-size:.85rem}
+.q-bloc .q-txt{font-weight:600;margin:6px 0 12px}
+.reponses{display:flex;flex-direction:column;gap:8px}
+.answer-btn{
+  text-align:left;background:var(--ivoire);border:2px solid #e0dac8;
+  border-radius:14px;padding:12px 14px;font-family:inherit;font-size:.95rem;
+  cursor:pointer;min-height:48px;line-height:1.35;color:var(--encre);
+}
+.answer-btn.lettre::before{content:attr(data-lettre) " · ";font-weight:800;color:var(--canard)}
+.answer-btn.correct{background:var(--vert);border-color:var(--vert);color:#fff}
+.answer-btn.correct::before{color:#fff}
+.answer-btn.faux{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.answer-btn.faux::before{color:#fff}
+.q-bloc.verrouille .answer-btn{cursor:default}
+.explication{
+  display:none;margin-top:12px;background:var(--canard-clair);
+  border-radius:12px;padding:10px 12px;font-size:.9rem;
+}
+.explication.visible{display:block}
+.vf-boutons{display:flex;gap:10px}
+.vf-boutons .answer-btn{flex:1;text-align:center;font-weight:800}
+.score-final{
+  background:var(--canard);color:#fff;border-radius:18px;padding:18px;
+  text-align:center;font-size:1.1rem;font-weight:800;margin-bottom:14px;
+}
+.score-final .btn-principal{margin-top:12px;width:auto;display:inline-block}
+/* ---------- Flashcards ---------- */
+.zone-cartes{display:grid;grid-template-columns:1fr;gap:12px}
+.fcard{perspective:900px;height:170px;cursor:pointer}
+.fcard-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;transition:transform .5s;
+}
+.fcard.flip .fcard-inner{transform:rotateY(180deg)}
+.fcard-face{
+  position:absolute;inset:0;border-radius:18px;padding:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  font-size:.95rem;padding:14px;
+}
+.fcard-avant{background:var(--canard);color:#fff;font-weight:800;font-size:1.05rem}
+.fcard-avant .touche{font-size:.75rem;font-weight:400;opacity:.85;margin-top:8px}
+.fcard-arriere{
+  background:#fff;border:3px solid var(--orange);transform:rotateY(180deg);
+  justify-content:flex-start;overflow:auto;
+}
+.fcard-arriere .notion{color:var(--orange);font-weight:800;margin-bottom:6px;font-size:.9rem}
+/* ---------- Install / footer ---------- */
+.install{
+  background:var(--carte);border-radius:18px;padding:16px;margin-top:20px;
+  border:2px dashed var(--canard);font-size:.9rem;
+}
+.install h3{color:var(--canard);margin-bottom:8px}
+.install li{margin:6px 0 6px 18px}
+.footer{
+  text-align:center;font-size:.85rem;color:var(--gris);
+  padding:20px 10px 10px;
+}
+.footer .btn-picto{
+  display:inline-block;margin-top:10px;background:var(--canard-clair);
+  color:var(--canard);border:none;border-radius:12px;padding:10px 14px;
+  font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+}
+.aide-icônes{display:none;margin-top:10px;text-align:left;font-size:.8rem}
+.aide-icônes.visible{display:block}
+@media (min-width:600px){
+  .zone-cartes{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>
+    <svg class="logo-picto" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="14" fill="#faf7ef"/>
+      <circle cx="16" cy="16" r="10" fill="none" stroke="#f77f00" stroke-width="4"/>
+      <circle cx="16" cy="16" r="3.5" fill="#faf7ef"/>
+    </svg>
+    RévisHR
+  </h1>
+  <div class="sous">Marketing · 1<sup>re</sup> MHR</div>
+</header>
+
+<main class="view" id="vue-accueil">
+  <div class="progress-wrap">
+    <div class="lbl" id="lbl-progression">Progression : 0 chapitre validé sur 1</div>
+    <div class="progress-track"><div class="progress-fill" id="barre-progression"></div></div>
+  </div>
+  <div id="catalogue"></div>
+
+  <section class="install">
+    <h3>📲 Installer l'application sur ton téléphone</h3>
+    <p><strong>Android (Chrome) :</strong></p>
+    <ol>
+      <li>ouvre cette page dans Chrome ;</li>
+      <li>appuie sur le menu <strong>⋮</strong> en haut à droite ;</li>
+      <li>choisis <strong>« Ajouter à l'écran d'accueil »</strong> puis confirme.</li>
+    </ol>
+    <p style="margin-top:8px"><strong>iPhone / iPad (Safari) :</strong></p>
+    <ol>
+      <li>ouvre cette page dans Safari ;</li>
+      <li>appuie sur le bouton <strong>Partager</strong> (carré avec une flèche) ;</li>
+      <li>choisis <strong>« Sur l'écran d'accueil »</strong> puis <strong>« Ajouter »</strong>.</li>
+    </ol>
+    <p style="margin-top:8px">L'application fonctionne ensuite <strong>sans connexion internet</strong> : tout est enregistré sur ton téléphone, aucune donnée n'est envoyée ailleurs.</p>
+  </section>
+
+  <footer class="footer">
+    Révisions BTS MHR
+    <br>
+    <button class="btn-picto nav-btn" id="btn-icônes" type="button">Icônes de l'application</button>
+    <div class="aide-icônes" id="aide-icônes">
+      Si les fichiers <strong>icon-192.png</strong> et <strong>icon-512.png</strong> manquent dans le dossier,
+      appuie sur ce bouton depuis un navigateur : les deux icônes sont dessinées puis téléchargées
+      automatiquement. Enregistre-les à côté de <strong>index.html</strong>.
+    </div>
+  </footer>
+</main>
+
+<main class="view" id="vue-chapitre" style="display:none">
+  <button class="btn btn-retour nav-btn" id="btn-accueil" type="button">← Accueil</button>
+  <h2 id="titre-chapitre" style="font-size:1.15rem;margin-bottom:10px"></h2>
+  <nav class="tabs nav-btns" id="onglets"></nav>
+  <div id="contenus"></div>
+</main>
+
+<script>
+"use strict";
+/* =====================================================================
+   RévisHR — moteur unique de révision.
+   Pour ajouter un chapitre : ajouter un objet dans le tableau CHAPTERS.
+   Aucune référence en dur à un chapitre précis dans le moteur.
+   ===================================================================== */
+
+/* ---------- Données : chapitre 6 ---------- */
+const CHAP6 = {
+  id: "offre-de-services",
+  theme: "Marketing de l'offre de services",
+  couleur: "#0f8b8d",
+  titre: "La politique d'offre de services et les stratégies mercatiques",
+  cours: {
+    intro: "Dans l'hôtellerie-restauration, ce que vend l'entreprise est d'abord un service. " +
+      "Ce chapitre montre comment décrire une offre de services, comment la rendre reconnaissable " +
+      "et comment choisir la marque qui la signera.",
+    sections: [
+      {
+        titre: "1. Le produit : bien ou service",
+        illu: "svgBienService",
+        html: `
+<p><strong>Un produit</strong> est ce que l'entreprise propose à sa clientèle pour satisfaire ses besoins :
+c'est un <em>bien</em> (matériel, que l'on peut stocker) ou un <em>service</em> (immatériel).</p>
+<p>Dans l'hôtellerie-restauration, l'offre est essentiellement une offre de <strong>services</strong>, avec cinq caractéristiques :</p>
+<div class="table-wrap"><table>
+<tr><th>Caractéristique</th><th>Ce que cela signifie</th><th>Exemple hôtelier</th></tr>
+<tr><td>Intangibilité</td><td>On ne peut pas toucher le service avant de l'acheter</td><td>On juge une nuit d'hôtel sur des indices : photos, avis</td></tr>
+<tr><td>Indissociabilité</td><td>Production et consommation ont lieu en même temps</td><td>Le repas est produit pendant que le client le consomme</td></tr>
+<tr><td>Périssabilité</td><td>Un service invendu est perdu</td><td>Une chambre libre une nuit est une recette définitivement perdue</td></tr>
+<tr><td>Hétérogénéité</td><td>La prestation varie selon le moment et les personnes</td><td>Deux services en salle ne sont jamais identiques : d'où des procédures strictes</td></tr>
+<tr><td>Participation du client</td><td>Le client est présent et souvent actif dans la production</td><td>Buffet, enregistrement en ligne, commande sur tablette</td></tr>
+</table></div>
+<p style="margin-top:10px"><strong>Les fonctions du produit :</strong></p>
+<ul style="margin:6px 0 6px 20px">
+<li>une <strong>fonction fonctionnelle</strong> : répondre aux besoins rationnels (se restaurer, dormir) ;</li>
+<li>une <strong>fonction psychologique</strong> : répondre à des motivations affectives (ambiance, style, décor, image de soi).</li>
+</ul>`
+      },
+      {
+        titre: "2. La servuction et l'offre globale",
+        illu: "svgServuction",
+        html: `
+<p>La <strong>servuction</strong> désigne le processus de production d'un service. Elle associe :</p>
+<ul style="margin:6px 0 6px 20px">
+<li>des <strong>éléments matériels</strong> : bâtiment, équipements, mobilier, matières premières, fournitures ;</li>
+<li>des <strong>éléments immatériels</strong> :
+  <ul style="margin:4px 0 4px 22px">
+  <li>le <strong>client servi</strong>, plus ou moins actif (check-in automatique, commande sur tablette) ;</li>
+  <li>les <strong>autres clients</strong>, qui créent une ambiance positive ou négative ;</li>
+  <li>le <strong>personnel visible</strong>, en contact avec le client (réception, salle) ;</li>
+  <li>le <strong>personnel invisible</strong>, en appui (cuisine, achats, administration).</li>
+  </ul>
+</li>
+</ul>
+<p>Faire participer le client présente un double intérêt : <strong>économique</strong> (moins de personnel)
+et <strong>mercatique</strong> (le client apprécie son autonomie, comme devant un buffet).</p>
+<div class="encadre-formule">Service élémentaire (de base) + Services associés = Offre globale</div>
+<div class="table-wrap"><table>
+<tr><th>Niveau de l'offre</th><th>Définition</th><th>Exemple</th></tr>
+<tr><td>Service élémentaire (ou de base)</td><td>Le savoir-faire principal, le cœur du métier</td><td>Des chambres pour un hôtel, un transport pour une compagnie aérienne</td></tr>
+<tr><td>Services associés (ajoutés)</td><td>Compléments qui enrichissent le service de base</td><td>Bar, piscine, spa, navette, restauration à bord</td></tr>
+<tr><td>Offre globale</td><td>Service de base + services associés</td><td>La nuitée complétée par le petit-déjeuner et le spa</td></tr>
+</table></div>`
+      },
+      {
+        titre: "3. Positionnement, marque et conditionnement",
+        illu: ["svgPositionnement", "svgMarques"],
+        html: `
+<p>Le <strong>positionnement</strong> est la place qu'occupe une offre ou une marque dans l'esprit du client.
+Grâce à des critères (prix, accueil, emplacement, qualité), le client la <strong>classe</strong> dans un univers
+de référence (par exemple les hôtels économiques) et la <strong>distingue</strong> des offres concurrentes.</p>
+<div class="table-wrap"><table>
+<tr><th>Positionnement souhaité</th><th>Positionnement perçu</th></tr>
+<tr><td>Celui que l'entreprise veut occuper</td><td>Celui que le client reconnaît réellement</td></tr>
+<tr><td>Décidé par l'entreprise</td><td>Construit par les clients à partir de leur expérience</td></tr>
+</table></div>
+<p>En cas de décalage entre les deux, l'entreprise doit agir sur une ou plusieurs variables du
+<strong>marketing mix</strong>, en restant cohérente entre les 4 variables (P). Un bon positionnement est :</p>
+<ul style="margin:6px 0 6px 20px">
+<li><strong>crédible</strong> (image de marque cohérente) ;</li>
+<li><strong>pérenne</strong> (assez stable pour sécuriser le chiffre d'affaires) ;</li>
+<li><strong>différencié et identifiable</strong> (se démarquer des concurrents) ;</li>
+<li><strong>cohérent</strong> (avec la communication et l'usage réel).</li>
+</ul>
+<p style="margin-top:10px">La <strong>marque</strong> est un signe distinctif qui identifie les produits,
+les différencie de la concurrence et porte une image. Elle peut prendre des formes variées :
+un nom, un logotype, un son, une couleur, un sigle, une forme de conditionnement…</p>
+<div class="table-wrap"><table>
+<tr><th>Fonctions de la marque</th><th>Pour l'entreprise</th><th>Pour le client</th></tr>
+<tr><td>Valeur apportée</td><td>Préférence et fidélité, capital marque mesuré par le différentiel de prix accepté, la fréquence d'achat, la notoriété et la satisfaction</td><td>Garantie de qualité, risque perçu réduit, image valorisante</td></tr>
+<tr><td>Avantages</td><td>Prix plus élevés possibles, négociation facilitée avec les distributeurs, extensions de marque aisées</td><td>Repère dans le choix, appartenance à un univers</td></tr>
+</table></div>
+<p>Une marque se <strong>protège</strong> par un dépôt auprès de l'<strong>INPI</strong> en France (classe de services
+adaptée, la classe 43 pour l'hébergement et la restauration), valable <strong>10 ans renouvelables
+indéfiniment</strong>. Le dépôt peut être étendu avec l'<strong>EUIPO</strong> (Europe) ou l'<strong>OMPI</strong> (monde).
+La protection permet d'agir en cas de <strong>contrefaçon</strong> ; pour une marque non déposée,
+seule une action en <strong>concurrence déloyale</strong> est possible.</p>
+<p style="margin-top:10px">Enfin, l'offre se matérialise : le <strong>conditionnement</strong> est la première
+enveloppe du produit (le contenant), les enveloppes suivantes sont les <strong>emballages</strong> ;
+l'ensemble forme le <strong>packaging</strong>, surnommé le « vendeur muet ». La <strong>stylique</strong>
+(ou design) travaille la forme, la couleur, l'ergonomie et l'environnement de l'offre, et s'étend
+aux autres sens (design sonore, marketing sensoriel).</p>`
+      },
+      {
+        titre: "4. Les stratégies de marque",
+        illu: "svgMarquesStrategies",
+        html: `
+<p>La <strong>politique de marque</strong> permet d'affirmer la différence de l'offre et d'éviter sa
+banalisation. Au moment de créer, développer ou entretenir ses marques, l'entreprise choisit une stratégie :</p>
+<div class="table-wrap"><table>
+<tr><th>Stratégie</th><th>Principe</th><th>Exemple type</th></tr>
+<tr><td>Marque produit (multimarque)</td><td>Un produit = une marque, avec son propre positionnement</td><td>Un groupe de lessives qui signe chaque détergent d'une marque différente</td></tr>
+<tr><td>Marque gamme</td><td>Une même marque pour une famille de produits homogènes</td><td>Une marque unique pour toute une gamme de sauces</td></tr>
+<tr><td>Marque ombrelle (« à la japonaise »)</td><td>Une seule marque signe des produits très différents</td><td>Un constructeur automobile qui met aussi son nom sur des cycles et des guitares</td></tr>
+<tr><td>Marque mère / marque fille (double marque)</td><td>Une marque ombrelle ou d'entreprise chapeaute des marques produits</td><td>Un groupe hôtelier qui signe ses chaînes de sa marque groupe</td></tr>
+</table></div>
+<p style="margin-top:10px">On distingue aussi les <strong>marques de producteurs</strong> et les
+<strong>marques de distributeurs</strong>, qui proposent des produits comparables sous leur propre nom.</p>`
+      }
+    ],
+    retenir: [
+      "Un service est intangible, indissociable, périssable, hétérogène et implique la participation du client.",
+      "La servuction combine des éléments matériels et immatériels : le client fait partie du système de production.",
+      "Offre globale = service élémentaire + services associés.",
+      "Le positionnement (perçu vs souhaité) doit être crédible, pérenne, différencié et cohérent.",
+      "La marque se protège par un dépôt INPI de 10 ans renouvelable indéfiniment (classe 43 pour l'hôtellerie-restauration)."
+    ]
+  },
+  cas: {
+    organisation: "Les Alizés, hôtel-restaurant 3 étoiles de 60 chambres en centre-ville d'une grande ville côtière. " +
+      "Sa direction veut signer son offre globale d'une marque forte et repositionner l'établissement « urbain, connecté et éco-responsable ».",
+    docs: [
+      {
+        titre: "Document 1 — Chiffre d'affaires de l'hôtel par service (dernier exercice, en k€)",
+        type: "table",
+        entetes: ["Service proposé", "Chiffre d'affaires (k€)", "Nature de l'offre"],
+        lignes: [
+          ["Hébergement (location de chambres)", "840", "Service élémentaire"],
+          ["Restaurant", "620", "Service élémentaire"],
+          ["Spa et bien-être", "180", "Service associé"],
+          ["Bar lounge", "110", "Service associé"],
+          ["Parking sécurisé et location de vélos", "50", "Service associé"],
+          ["Total", "1 800", "Offre globale"]
+        ]
+      },
+      {
+        titre: "Document 2 — Le ressenti des clients",
+        type: "texte",
+        texte: "Dans les avis en ligne, la clientèle décrit Les Alizés comme un « hôtel classique, confortable, " +
+          "plutôt destiné aux familles ». La direction, elle, souhaite être perçue comme un établissement " +
+          "« urbain, connecté et éco-responsable » et a créé la sous-marque « Les Alizés Urban » pour sa nouvelle " +
+          "aile design réservée aux voyageurs d'affaires. Le prix moyen de la nuitée (115 €) se situe entre celui " +
+          "des hôtels économiques de la ville (65 €) et celui des hôtels design (165 €)."
+      }
+    ],
+    questions: [
+      {
+        pts: 2,
+        q: "Identifiez le service élémentaire de Les Alizés et deux services associés.",
+        corr: "<p><strong>Service élémentaire :</strong> c'est le cœur du métier, la location des chambres " +
+          "(840 k€ de chiffre d'affaires) ; la restauration peut aussi être considérée comme un second savoir-faire de base " +
+          "(620 k€). <strong>Services associés :</strong> par exemple le spa et bien-être (180 k€) et le bar lounge (110 k€), " +
+          "ainsi que le parking sécurisé et la location de vélos (50 k€). Ce sont des compléments qui enrichissent l'offre de base.</p>"
+      },
+      {
+        pts: 4,
+        q: "Calculez la part des services associés dans le chiffre d'affaires total et commentez le résultat.",
+        corr: "<p><strong>Calcul :</strong> CA des services associés = 180 + 110 + 50 = 340 k€.<br>" +
+          "CA total = 1 800 k€.<br>Part des services associés = 340 ÷ 1 800 × 100 ≈ <strong>18,9 %</strong>.</p>" +
+          "<p><strong>Commentaire :</strong> près de 5 k€ sur 6 proviennent encore des services de base. " +
+          "Les services associés restent complémentaires mais constituent une part notable du chiffre d'affaires (près d'un cinquième) : " +
+          "leur développement (spa, bar, vélos) contribue à élargir l'offre globale et à différencier l'hôtel, " +
+          "ce qui soutient le repositionnement souhaité.</p>"
+      },
+      {
+        pts: 4,
+        q: "Montrez qu'il existe un décalage entre le positionnement souhaité et le positionnement perçu, et proposez une décision marketing cohérente avec ce repositionnement.",
+        corr: "<p><strong>Décalage :</strong> le positionnement <em>souhaité</em> par la direction est « urbain, connecté et " +
+          "éco-responsable », tandis que le positionnement <em>perçu</em> par les clients est « classique, confortable, familial ». " +
+          "L'écart est réel : les avis en ligne montrent que l'image voulue n'est pas encore reconnue par la clientèle.</p>" +
+          "<p><strong>Décision possible :</strong> agir sur une variable du marketing mix en restant cohérent avec les trois autres, " +
+          "par exemple la variable <em>produit</em> : connecter les chambres (check-in en ligne, tablettes) et afficher l'engagement " +
+          "éco-responsable (réduction des déchets, vélos), en communiquant sur ces transformations. Le prix moyen (115 €), situé entre " +
+          "l'économique et le design, reste cohérent avec ce positionnement intermédiaire, et la sous-marque « Les Alizés Urban » " +
+          "(marque fille d'une marque mère) soutient cette différenciation.</p>"
+      }
+    ]
+  },
+  qcm: [
+    {
+      q: "Une chambre d'hôtel qui n'est pas vendue une nuit est une perte définitive pour l'hôtelier. À quelle caractéristique du service cela correspond-il ?",
+      opts: ["Intangibilité", "Périssabilité", "Hétérogénéité", "Indissociabilité"],
+      good: 1,
+      expl: "Un service ne se stocke pas : il est périssable. Une chambre libre ou une table vide un soir représente une recette perdue à jamais."
+    },
+    {
+      q: "La servuction regroupe…",
+      opts: [
+        "uniquement les équipements matériels de l'entreprise",
+        "uniquement le personnel en contact avec le client",
+        "le seul service de base proposé au client",
+        "des éléments matériels et immatériels, dont le client lui-même fait partie"
+      ],
+      good: 3,
+      expl: "La servuction est le processus de production du service : éléments matériels, client servi, autres clients, personnel visible et personnel invisible."
+    },
+    {
+      q: "Pour une compagnie aérienne, le service élémentaire est…",
+      opts: ["Le transport des voyageurs", "La vente de collations à bord", "La projection de films", "L'accès à un salon VIP"],
+      good: 0,
+      expl: "Le service élémentaire (ou de base) est le cœur du métier : le transport. Les collations, films et salons sont des services associés."
+    },
+    {
+      q: "Un bon positionnement doit être…",
+      opts: [
+        "identique à celui des concurrents pour rassurer le client",
+        "uniquement fondé sur le prix le plus bas du marché",
+        "crédible, pérenne, différencié et cohérent",
+        "modifié très souvent pour surprendre la clientèle"
+      ],
+      good: 2,
+      expl: "Les quatre qualités d'un bon positionnement : crédible (image), pérenne (chiffre d'affaires), différencié et identifiable, cohérent (communication et usage)."
+    },
+    {
+      q: "La marque ombrelle consiste à…",
+      opts: [
+        "signer avec une seule marque des produits très différents",
+        "créer une marque différente pour chaque produit",
+        "associer une marque mère à une marque fille",
+        "vendre ses produits sans aucune marque"
+      ],
+      good: 0,
+      expl: "C'est la stratégie « à la japonaise » : une seule marque signe des catégories très éloignées (automobile, cycles, guitares…)."
+    },
+    {
+      q: "Le dépôt d'une marque auprès de l'INPI protège celle-ci pendant…",
+      opts: ["5 ans, sans renouvellement possible", "20 ans, renouvelables une seule fois", "la vie entière du fondateur", "10 ans, renouvelables indéfiniment"],
+      good: 3,
+      expl: "L'enregistrement INPI dure 10 ans et peut être renouvelé indéfiniment ; il précise les classes de services concernées (classe 43 pour l'hôtellerie-restauration)."
+    }
+  ],
+  vf: [
+    {
+      txt: "La production et la consommation d'un service ont souvent lieu au même moment.",
+      ok: true,
+      expl: "C'est l'indissociabilité : le repas est produit pendant que le client le consomme."
+    },
+    {
+      txt: "La stylique se limite au choix des couleurs du produit.",
+      ok: false,
+      expl: "La stylique (design) travaille la forme, la couleur, l'ergonomie et le confort d'usage, mais aussi le packaging, le logo et l'environnement de l'offre."
+    },
+    {
+      txt: "Le conditionnement est la première enveloppe matérielle du produit ; les enveloppes suivantes sont les emballages.",
+      ok: true,
+      expl: "Exemple : le pot contient le yaourt (conditionnement), le carton de 12 pots puis le film de palette sont des emballages. L'ensemble forme le packaging, le « vendeur muet »."
+    },
+    {
+      txt: "Une marque déposée à l'INPI est protégée 25 ans, sans possibilité de renouvellement.",
+      ok: false,
+      expl: "La protection dure 10 ans et est renouvelable indéfiniment. Elle peut être étendue à l'Europe (EUIPO) ou au monde (OMPI)."
+    },
+    {
+      txt: "La participation du client à la servuction n'a d'intérêt que pour son propre confort.",
+      ok: false,
+      expl: "L'intérêt est double : mercatique (le client aime être autonome, comme devant un buffet) et économique (baisse du coût du personnel)."
+    }
+  ],
+  cards: [
+    { notion: "Servuction", def: "Processus de production d'un service, combinant éléments matériels (équipements, matières premières) et éléments immatériels (client servi, autres clients, personnel visible et invisible)." },
+    { notion: "Service élémentaire (de base)", def: "Savoir-faire principal de l'entreprise, cœur du métier : les chambres pour un hôtel, le transport pour une compagnie aérienne." },
+    { notion: "Offre globale", def: "Service élémentaire + services associés : l'ensemble de ce que reçoit le client (la nuitée complétée par le petit-déjeuner, le spa, le bar…)." },
+    { notion: "Positionnement", def: "Place occupée par un produit ou une marque dans l'esprit du client, qui le classe dans un univers de référence et le distingue des concurrents. Peut être souhaité ou perçu." },
+    { notion: "Conditionnement (packaging)", def: "Première enveloppe matérielle du produit (le contenant) ; les enveloppes successives sont les emballages. On l'appelle le « vendeur muet »." },
+    { notion: "Stylique (design)", def: "Donner à l'offre une forme et une esthétique distinctives : forme, couleur, ergonomie, logo, environnement. S'étend au marketing sensoriel (design sonore…)." }
+  ]
+};
+
+const CHAPTERS = [CHAP6];
+
+/* ---------- Illustrations SVG (dessinées par l'application, sans image externe) ---------- */
+const SVGS = {
+  svgBienService: `
+<svg class="illu" viewBox="0 0 340 150" role="img" aria-label="Comparaison bien et service">
+  <rect x="8" y="8" width="155" height="134" rx="14" fill="#ffffff" stroke="#0f8b8d" stroke-width="2"/>
+  <rect x="86" y="30" width="52" height="40" rx="6" fill="#0f8b8d"/>
+  <rect x="96" y="70" width="32" height="8" rx="3" fill="#0f8b8d" opacity=".5"/>
+  <text x="85" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#0f8b8d">BIEN</text>
+  <text x="85" y="118" text-anchor="middle" font-size="10" fill="#555">matériel, stockable</text>
+  <rect x="177" y="8" width="155" height="134" rx="14" fill="#ffffff" stroke="#f77f00" stroke-width="2"/>
+  <circle cx="254" cy="45" r="16" fill="#f77f00"/>
+  <circle cx="246" cy="41" r="3" fill="#fff"/><circle cx="262" cy="41" r="3" fill="#fff"/>
+  <path d="M247 50 q7 6 14 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="254" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#f77f00">SERVICE</text>
+  <text x="254" y="118" text-anchor="middle" font-size="10" fill="#555">immatériel, produit avec le client</text>
+  <path d="M167 60 h8" stroke="#8a8a80" stroke-width="3" stroke-linecap="round"/>
+  <path d="M172 55 l6 5 -6 5" stroke="#8a8a80" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>`,
+  svgServuction: `
+<svg class="illu" viewBox="0 0 340 190" role="img" aria-label="Schéma de la servuction">
+  <rect x="8" y="8" width="220" height="174" rx="14" fill="#0f8b8d"/>
+  <text x="118" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">L'ORGANISATION (partie visible / invisible)</text>
+  <rect x="20" y="40" width="95" height="52" rx="8" fill="#fff"/>
+  <text x="67" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#0f8b8d">Éléments</text>
+  <text x="67" y="76" text-anchor="middle" font-size="10" fill="#555">matériels</text>
+  <rect x="121" y="40" width="95" height="52" rx="8" fill="#d8efef"/>
+  <text x="168" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#0f8b8d">Personnel</text>
+  <text x="168" y="72" text-anchor="middle" font-size="9" fill="#555">invisible (appui)</text>
+  <rect x="20" y="100" width="196" height="52" rx="8" fill="#ffe3c2"/>
+  <text x="118" y="120" text-anchor="middle" font-size="10" font-weight="700" fill="#b45b00">Personnel VISIBLE</text>
+  <text x="118" y="138" text-anchor="middle" font-size="9" fill="#7a4a12">en contact avec le client</text>
+  <circle cx="272" cy="60" r="26" fill="#f77f00"/>
+  <circle cx="264" cy="55" r="3.5" fill="#fff"/><circle cx="280" cy="55" r="3.5" fill="#fff"/>
+  <path d="M265 66 q7 6 14 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="272" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#2b2b2b">Le client servi</text>
+  <circle cx="272" cy="140" r="22" fill="#d8efef" stroke="#0f8b8d" stroke-width="2"/>
+  <circle cx="264" cy="135" r="3" fill="#0f8b8d"/><circle cx="280" cy="135" r="3" fill="#0f8b8d"/>
+  <path d="M265 145 q7 5 14 0" stroke="#0f8b8d" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="272" y="176" text-anchor="middle" font-size="10" fill="#555">Les autres clients</text>
+  <path d="M232 60 h12" stroke="#f77f00" stroke-width="3" stroke-linecap="round"/>
+  <path d="M232 140 h12" stroke="#0f8b8d" stroke-width="3" stroke-linecap="round"/>
+</svg>`,
+  svgPositionnement: `
+<svg class="illu" viewBox="0 0 340 210" role="img" aria-label="Carte de positionnement (données fictives)">
+  <line x1="40" y1="180" x2="320" y2="180" stroke="#8a8a80" stroke-width="2"/>
+  <line x1="40" y1="180" x2="40" y2="20" stroke="#8a8a80" stroke-width="2"/>
+  <text x="180" y="200" text-anchor="middle" font-size="10" fill="#555">Prix croissant →</text>
+  <text x="18" y="100" text-anchor="middle" font-size="10" fill="#555" transform="rotate(-90 18 100)">Confort / services croissants →</text>
+  <circle cx="90" cy="150" r="9" fill="#0f8b8d"/><text x="90" y="172" text-anchor="middle" font-size="9" fill="#555">Hôtels économiques</text>
+  <circle cx="185" cy="95" r="10" fill="#f77f00"/><text x="185" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#b45b00">Les Alizés (fictif)</text>
+  <circle cx="280" cy="45" r="9" fill="#8a8a80"/><text x="280" y="67" text-anchor="middle" font-size="9" fill="#555">Hôtels design</text>
+  <rect x="248" y="18" width="98" height="16" rx="8" fill="#d8efef"/>
+  <text x="297" y="30" text-anchor="middle" font-size="8" fill="#0f8b8d">univers de référence</text>
+</svg>`,
+  svgMarques: `
+<svg class="illu" viewBox="0 0 340 120" role="img" aria-label="Les formes que peut prendre une marque">
+  <rect x="10" y="10" width="98" height="100" rx="12" fill="#fff" stroke="#0f8b8d" stroke-width="2"/>
+  <text x="59" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#0f8b8d">Nom</text>
+  <rect x="30" y="46" width="58" height="10" rx="4" fill="#d8efef"/>
+  <rect x="30" y="62" width="58" height="10" rx="4" fill="#d8efef"/>
+  <text x="59" y="96" text-anchor="middle" font-size="9" fill="#555">patronymique, fantaisie, sigle</text>
+  <rect x="121" y="10" width="98" height="100" rx="12" fill="#fff" stroke="#f77f00" stroke-width="2"/>
+  <text x="170" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#b45b00">Logotype</text>
+  <circle cx="150" cy="60" r="12" fill="#f77f00"/>
+  <path d="M168 68 l12 -20 12 20 z" fill="#0f8b8d"/>
+  <text x="170" y="96" text-anchor="middle" font-size="9" fill="#555">dessin, couleur, forme</text>
+  <rect x="232" y="10" width="98" height="100" rx="12" fill="#fff" stroke="#8a8a80" stroke-width="2"/>
+  <text x="281" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#555">Son, phrase</text>
+  <path d="M248 62 q6 -14 12 0 t12 0 t12 0 t12 0" stroke="#0f8b8d" stroke-width="2.5" fill="none"/>
+  <text x="281" y="96" text-anchor="middle" font-size="9" fill="#555">jingle, slogan, expression</text>
+</svg>`,
+  svgPackaging: `
+<svg class="illu" viewBox="0 0 340 130" role="img" aria-label="Conditionnement et stylique">
+  <path d="M120 30 h30 v18 c14 8 22 24 22 42 0 22 -18 32 -37 32 s-37 -10 -37 -32 c0 -18 8 -34 22 -42 z" fill="#d8efef" stroke="#0f8b8d" stroke-width="2.5"/>
+  <rect x="112" y="18" width="46" height="14" rx="5" fill="#f77f00"/>
+  <text x="135" y="118" text-anchor="middle" font-size="10" fill="#555">forme</text>
+  <rect x="188" y="34" width="60" height="24" rx="12" fill="#f77f00"/>
+  <rect x="188" y="64" width="60" height="24" rx="12" fill="#0f8b8d"/>
+  <text x="218" y="112" text-anchor="middle" font-size="10" fill="#555">couleur</text>
+  <path d="M278 40 h20 M288 30 v20" stroke="#8a8a80" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="288" cy="80" r="14" fill="none" stroke="#8a8a80" stroke-width="3"/>
+  <path d="M296 88 l14 14" stroke="#8a8a80" stroke-width="3" stroke-linecap="round"/>
+  <text x="288" y="112" text-anchor="middle" font-size="10" fill="#555">ergonomie</text>
+  <text x="62" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#0f8b8d">Packaging</text>
+  <text x="62" y="76" text-anchor="middle" font-size="9" fill="#555">le « vendeur muet »</text>
+</svg>`,
+  svgMarquesStrategies: `
+<svg class="illu" viewBox="0 0 340 190" role="img" aria-label="Les quatre stratégies de marque">
+  <rect x="10" y="10" width="155" height="80" rx="12" fill="#fff" stroke="#0f8b8d" stroke-width="2"/>
+  <text x="87" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#0f8b8d">MARQUE PRODUIT</text>
+  <circle cx="52" cy="60" r="12" fill="#0f8b8d"/><circle cx="87" cy="60" r="12" fill="#f77f00"/><circle cx="122" cy="60" r="12" fill="#8a8a80"/>
+  <text x="87" y="82" text-anchor="middle" font-size="8" fill="#555">1 produit = 1 marque</text>
+  <rect x="175" y="10" width="155" height="80" rx="12" fill="#fff" stroke="#f77f00" stroke-width="2"/>
+  <text x="252" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#b45b00">MARQUE GAMME</text>
+  <rect x="200" y="46" width="104" height="16" rx="8" fill="#f77f00"/>
+  <text x="252" y="58" text-anchor="middle" font-size="8" fill="#fff">1 marque / 1 famille</text>
+  <rect x="10" y="100" width="155" height="80" rx="12" fill="#fff" stroke="#8a8a80" stroke-width="2"/>
+  <text x="87" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#555">MARQUE OMBRELLE</text>
+  <rect x="45" y="132" width="84" height="14" rx="7" fill="#8a8a80"/>
+  <circle cx="60" cy="162" r="7" fill="#0f8b8d"/><circle cx="87" cy="162" r="7" fill="#f77f00"/><circle cx="114" cy="162" r="7" fill="#0f8b8d"/>
+  <text x="87" y="176" text-anchor="middle" font-size="8" fill="#555">1 seule signature</text>
+  <rect x="175" y="100" width="155" height="80" rx="12" fill="#fff" stroke="#0f8b8d" stroke-width="2"/>
+  <text x="252" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#0f8b8d">MÈRE / FILLE</text>
+  <rect x="212" y="132" width="80" height="13" rx="6" fill="#0f8b8d"/>
+  <rect x="220" y="152" width="64" height="13" rx="6" fill="#d8efef"/>
+  <text x="252" y="176" text-anchor="middle" font-size="8" fill="#555">double marque</text>
+</svg>`,
+  svgCasCA: `
+<svg class="illu" viewBox="0 0 340 200" role="img" aria-label="Chiffre d'affaires par service (k€)">
+  <line x1="55" y1="170" x2="325" y2="170" stroke="#8a8a80" stroke-width="2"/>
+  <rect x="65" y="28" width="34" height="142" rx="5" fill="#0f8b8d"/>
+  <rect x="105" y="70" width="34" height="100" rx="5" fill="#0f8b8d"/>
+  <rect x="145" y="141" width="34" height="29" rx="5" fill="#f77f00"/>
+  <rect x="185" y="152" width="34" height="18" rx="5" fill="#f77f00"/>
+  <rect x="225" y="162" width="34" height="8" rx="5" fill="#f77f00"/>
+  <text x="82" y="186" text-anchor="middle" font-size="8.5" fill="#555">Hébergement</text>
+  <text x="122" y="186" text-anchor="middle" font-size="8.5" fill="#555">Restaurant</text>
+  <text x="162" y="186" text-anchor="middle" font-size="8.5" fill="#555">Spa</text>
+  <text x="202" y="186" text-anchor="middle" font-size="8.5" fill="#555">Bar</text>
+  <text x="242" y="186" text-anchor="middle" font-size="8.5" fill="#555">Parking/vélos</text>
+  <text x="82" y="22" text-anchor="middle" font-size="9" font-weight="700" fill="#0f8b8d">840</text>
+  <text x="122" y="64" text-anchor="middle" font-size="9" font-weight="700" fill="#0f8b8d">620</text>
+  <text x="162" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#b45b00">180</text>
+  <text x="202" y="146" text-anchor="middle" font-size="9" font-weight="700" fill="#b45b00">110</text>
+  <text x="242" y="156" text-anchor="middle" font-size="9" font-weight="700" fill="#b45b00">50</text>
+  <rect x="272" y="60" width="10" height="12" fill="#0f8b8d"/><text x="288" y="70" font-size="8.5" fill="#555">services de base</text>
+  <rect x="272" y="80" width="10" height="12" fill="#f77f00"/><text x="288" y="90" font-size="8.5" fill="#555">services associés</text>
+  <text x="190" y="14" font-size="9" fill="#8a8a80">en k€ — total : 1 800 k€</text>
+</svg>`
+};
+
+/* ---------- Persistance locale (localStorage, aucune donnée envoyée) ---------- */
+const CLE_STOCKAGE = "revishr_v1";
+function lireEtat(){
+  try{ return JSON.parse(localStorage.getItem(CLE_STOCKAGE)) || {}; }
+  catch(e){ return {}; }
+}
+function ecrireEtat(etat){
+  try{ localStorage.setItem(CLE_STOCKAGE, JSON.stringify(etat)); }catch(e){}
+}
+
+/* ---------- État d'un chapitre ---------- */
+function etatChapitre(id){
+  const etat = lireEtat();
+  if(!etat[id]) etat[id] = { qcmRepondu: {}, vfRepondu: {}, cartesVues: {} };
+  return etat[id];
+}
+function chapitreTermine(id){
+  const ch = CHAPTERS.find(c => c.id === id);
+  const st = etatChapitre(id);
+  const qcmFait = Object.keys(st.qcmRepondu).length >= ch.qcm.length;
+  const vfFait = Object.keys(st.vfRepondu).length >= ch.vf.length;
+  const cartesFaites = ch.cards.every((c, i) => st.cartesVues[i]);
+  return qcmFait && vfFait && cartesFaites;
+}
+function scoreQCM(id){
+  const ch = CHAPTERS.find(c => c.id === id);
+  const st = etatChapitre(id);
+  return ch.qcm.reduce((s, q, i) => s + (st.qcmRepondu[i] === q.good ? 1 : 0), 0);
+}
+
+/* ---------- Rendu accueil ---------- */
+function renduAccueil(){
+  const catalogue = document.getElementById("catalogue");
+  catalogue.innerHTML = "";
+  const themes = {};
+  CHAPTERS.forEach(ch => {
+    (themes[ch.theme] = themes[ch.theme] || []).push(ch);
+  });
+  Object.keys(themes).forEach(theme => {
+    const t = document.createElement("div");
+    t.className = "theme-titre";
+    t.textContent = theme;
+    catalogue.appendChild(t);
+    themes[theme].forEach(ch => {
+      const termine = chapitreTermine(ch.id);
+      const st = etatChapitre(ch.id);
+      const nbFait = Object.keys(st.qcmRepondu).length + Object.keys(st.vfRepondu).length +
+        ch.cards.filter((c, i) => st.cartesVues[i]).length;
+      const nbTotal = ch.qcm.length + ch.vf.length + ch.cards.length;
+      const carte = document.createElement("div");
+      carte.className = "chap-card";
+      carte.style.borderLeftColor = ch.couleur;
+      carte.innerHTML =
+        '<div class="info"><h2>' + ch.titre + '</h2>' +
+        '<div class="mini-prog">' + nbFait + ' / ' + nbTotal + ' activités terminées</div>' +
+        (termine ? '<span class="badge-ok">✓ Chapitre validé</span>' : '') + '</div>' +
+        '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">' +
+        '<circle cx="20" cy="20" r="18" fill="' + ch.couleur + '"/>' +
+        '<path d="M12 20 l6 6 l11 -13" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>';
+      const bouton = document.createElement("button");
+      bouton.className = "btn btn-principal nav-btn";
+      bouton.type = "button";
+      bouton.textContent = termine ? "Revoir le chapitre" : "Réviser";
+      bouton.style.marginTop = "10px";
+      bouton.addEventListener("click", () => ouvrirChapitre(ch.id));
+      carte.querySelector(".info").appendChild(bouton);
+      catalogue.appendChild(carte);
+    });
+  });
+  const nbValides = CHAPTERS.filter(c => chapitreTermine(c.id)).length;
+  document.getElementById("lbl-progression").textContent =
+    "Progression : " + nbValides + " chapitre" + (nbValides > 1 ? "s" : "") + " validé" + (nbValides > 1 ? "s" : "") + " sur " + CHAPTERS.length;
+  document.getElementById("barre-progression").style.width = (CHAPTERS.length ? 100 * nbValides / CHAPTERS.length : 0) + "%";
+}
+
+/* ---------- Ouverture d'un chapitre ---------- */
+let chapitreCourant = null;
+function ouvrirChapitre(id){
+  chapitreCourant = CHAPTERS.find(c => c.id === id);
+  document.getElementById("vue-accueil").style.display = "none";
+  document.getElementById("vue-chapitre").style.display = "block";
+  document.getElementById("titre-chapitre").textContent = chapitreCourant.titre;
+  window.scrollTo(0, 0);
+  const onglets = document.getElementById("onglets");
+  onglets.innerHTML = "";
+  [["cours", "Cours"], ["cas", "Cas BTS"], ["qcm", "QCM"], ["vf", "Vrai / Faux"], ["flash", "Flashcards"]].forEach(([cle, lib], i) => {
+    const b = document.createElement("button");
+    b.className = "tab-btn nav-btn";
+    b.type = "button";
+    b.textContent = lib;
+    b.dataset.onglet = cle;
+    b.addEventListener("click", () => montrerOnglet(cle));
+    onglets.appendChild(b);
+  });
+  const contenus = document.getElementById("contenus");
+  contenus.innerHTML = "";
+  contenus.appendChild(blocCours(chapitreCourant));
+  contenus.appendChild(blocCas(chapitreCourant));
+  contenus.appendChild(blocQCM(chapitreCourant));
+  contenus.appendChild(blocVF(chapitreCourant));
+  contenus.appendChild(blocFlash(chapitreCourant));
+  montrerOnglet("cours");
+}
+
+function montrerOnglet(cle){
+  document.querySelectorAll("#contenus .panneau").forEach(p => {
+    p.classList.toggle("visible", p.dataset.panneau === cle);
+  });
+  document.querySelectorAll("#onglets .tab-btn").forEach(b => {
+    b.classList.toggle("actif", b.dataset.onglet === cle);
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Onglet Cours ---------- */
+function blocCours(ch){
+  const div = document.createElement("div");
+  div.className = "panneau";
+  div.dataset.panneau = "cours";
+  let html = '<div class="intro-cours">' + ch.cours.intro + '</div>';
+  ch.cours.sections.forEach(s => {
+    const illu = Array.isArray(s.illu) ? s.illu.map(k => SVGS[k]).join("") : SVGS[s.illu];
+    html += '<section class="section-cours"><h3>' + s.titre + '</h3>' + illu + s.html + '</section>';
+  });
+  html += '<div class="retenir"><h3>★ À retenir</h3><ul>' +
+    ch.cours.retenir.map(r => "<li>" + r + "</li>").join("") + '</ul></div>';
+  div.innerHTML = html;
+  return div;
+}
+
+/* ---------- Onglet Cas BAC ---------- */
+function blocCas(ch){
+  const div = document.createElement("div");
+  div.className = "panneau";
+  div.dataset.panneau = "cas";
+  let html = '<div class="intro-cours"><strong>Organisation :</strong> ' + ch.cas.organisation + '</div>';
+  html += SVGS.svgCasCA;
+  ch.cas.docs.forEach(d => {
+    if(d.type === "table"){
+      html += '<div class="doc"><div class="doc-titre">' + d.titre + '</div><div class="table-wrap"><table>' +
+        "<tr>" + d.entetes.map(e => "<th>" + e + "</th>").join("") + "</tr>" +
+        d.lignes.map(l => "<tr>" + l.map(c => "<td>" + c + "</td>").join("") + "</tr>").join("") +
+        "</table></div></div>";
+    }else{
+      html += '<div class="doc"><div class="doc-titre">' + d.titre + '</div><p>' + d.texte + '</p></div>';
+    }
+  });
+  div.innerHTML = html;
+  ch.cas.questions.forEach((q, i) => {
+    const bloc = document.createElement("div");
+    bloc.className = "quest";
+    bloc.innerHTML = '<div class="pts">Question ' + (i + 1) + ' — ' + q.pts + ' point' + (q.pts > 1 ? 's' : '') + '</div>' +
+      '<p>' + q.q + '</p>';
+    const b = document.createElement("button");
+    b.className = "btn btn-corr nav-btn";
+    b.type = "button";
+    b.textContent = "Afficher la correction";
+    const corr = document.createElement("div");
+    corr.className = "corrige";
+    corr.innerHTML = q.corr;
+    b.addEventListener("click", () => {
+      corr.classList.toggle("visible");
+      b.textContent = corr.classList.contains("visible") ? "Masquer la correction" : "Afficher la correction";
+    });
+    bloc.appendChild(b);
+    bloc.appendChild(corr);
+    div.appendChild(bloc);
+  });
+  return div;
+}
+
+/* ---------- Onglet QCM ---------- */
+function blocQCM(ch){
+  const div = document.createElement("div");
+  div.className = "panneau";
+  div.dataset.panneau = "qcm";
+  div.id = "panneau-qcm";
+  const LETTRES = ["A", "B", "C", "D"];
+  ch.qcm.forEach((q, i) => {
+    const bloc = document.createElement("div");
+    bloc.className = "q-bloc";
+    bloc.dataset.q = i;
+    bloc.innerHTML = '<div class="q-num">Question ' + (i + 1) + ' / ' + ch.qcm.length + '</div>' +
+      '<div class="q-txt">' + q.q + '</div>';
+    const zone = document.createElement("div");
+    zone.className = "reponses";
+    q.opts.forEach((opt, j) => {
+      const b = document.createElement("button");
+      b.className = "answer-btn lettre";
+      b.type = "button";
+      b.dataset.choix = j;
+      b.dataset.lettre = LETTRES[j];
+      b.textContent = opt;
+      zone.appendChild(b);
+    });
+    bloc.appendChild(zone);
+    const exp = document.createElement("div");
+    exp.className = "explication";
+    exp.textContent = q.expl;
+    bloc.appendChild(exp);
+    /* Rattachement des clics aux boutons de CE bloc de question uniquement */
+    zone.querySelectorAll(".answer-btn").forEach(b => {
+      b.addEventListener("click", () => reponseQCM(ch.id, bloc, parseInt(b.dataset.choix, 10)));
+    });
+    div.appendChild(bloc);
+  });
+  const pied = document.createElement("div");
+  pied.id = "pied-qcm";
+  div.appendChild(pied);
+  majScoreQCM(ch.id);
+  return div;
+}
+
+function reponseQCM(id, bloc, choix){
+  if(bloc.classList.contains("verrouille")) return;
+  const i = parseInt(bloc.dataset.q, 10);
+  const ch = CHAPTERS.find(c => c.id === id);
+  const bonne = ch.qcm[i].good;
+  bloc.classList.add("verrouille");
+  bloc.querySelectorAll(".answer-btn").forEach(b => {
+    const c = parseInt(b.dataset.choix, 10);
+    if(c === bonne) b.classList.add("correct");          /* la bonne réponse passe en vert */
+    else if(c === choix) b.classList.add("faux");        /* le choix faux passe en rouge */
+  });
+  bloc.querySelector(".explication").classList.add("visible");
+  const st = etatChapitre(id);
+  st.qcmRepondu[i] = choix;
+  ecrireEtat(majEtat(id, st));
+  majScoreQCM(id);
+  rafraichirAccueilSiVisible();
+}
+
+function majEtat(id, st){
+  const etat = lireEtat();
+  etat[id] = st;
+  return etat;
+}
+
+function majScoreQCM(id){
+  const pied = document.getElementById("pied-qcm");
+  if(!pied) return;
+  const ch = CHAPTERS.find(c => c.id === id);
+  const st = etatChapitre(id);
+  const nbRepondu = Object.keys(st.qcmRepondu).length;
+  const score = scoreQCM(id);
+  let html = '<div class="score-final">QCM : ' + score + ' / ' + ch.qcm.length + ' bonnes réponses' +
+    (nbRepondu < ch.qcm.length ? '<br><small>(' + (ch.qcm.length - nbRepondu) + ' question(s) restante(s))</small>' : '') ;
+  if(nbRepondu >= ch.qcm.length){
+    const apprec = score === ch.qcm.length ? "Excellent !" : score >= Math.ceil(ch.qcm.length / 2) ? "Bien, continue !" : "Relis le cours puis réessaie.";
+    html += '<br><small>' + apprec + '</small>' +
+      '<br><button class="btn btn-principal nav-btn" id="btn-refaire-qcm" type="button">Refaire le QCM</button>';
+  }
+  html += '</div>';
+  pied.innerHTML = html;
+  const refaire = document.getElementById("btn-refaire-qcm");
+  if(refaire){
+    refaire.addEventListener("click", () => {
+      const etat = lireEtat();
+      delete etat[id].qcmRepondu;
+      ecrireEtat(etat);
+      const contenus = document.getElementById("contenus");
+      const ancien = contenus.querySelector('[data-panneau="qcm"]');
+      const nouveau = blocQCM(chapitreCourant);
+      ancien.replaceWith(nouveau);
+      montrerOnglet("qcm");
+    });
+  }
+}
+
+/* ---------- Onglet Vrai / Faux ---------- */
+function blocVF(ch){
+  const div = document.createElement("div");
+  div.className = "panneau";
+  div.dataset.panneau = "vf";
+  div.id = "panneau-vf";
+  ch.vf.forEach((a, i) => {
+    const bloc = document.createElement("div");
+    bloc.className = "q-bloc";
+    bloc.dataset.q = i;
+    bloc.innerHTML = '<div class="q-num">Affirmation ' + (i + 1) + ' / ' + ch.vf.length + '</div>' +
+      '<div class="q-txt">« ' + a.txt + ' »</div>';
+    const zone = document.createElement("div");
+    zone.className = "reponses vf-boutons";
+    [["Vrai", "1"], ["Faux", "0"]].forEach(([lib, val]) => {
+      const b = document.createElement("button");
+      b.className = "answer-btn";
+      b.type = "button";
+      b.dataset.choix = val;
+      b.textContent = lib;
+      zone.appendChild(b);
+    });
+    bloc.appendChild(zone);
+    const exp = document.createElement("div");
+    exp.className = "explication";
+    exp.textContent = a.expl;
+    bloc.appendChild(exp);
+    zone.querySelectorAll(".answer-btn").forEach(b => {
+      b.addEventListener("click", () => reponseVF(ch.id, bloc, b.dataset.choix === "1"));
+    });
+    div.appendChild(bloc);
+  });
+  const pied = document.createElement("div");
+  pied.id = "pied-vf";
+  div.appendChild(pied);
+  majScoreVF(ch.id);
+  return div;
+}
+
+function reponseVF(id, bloc, choixVrai){
+  if(bloc.classList.contains("verrouille")) return;
+  const i = parseInt(bloc.dataset.q, 10);
+  const ch = CHAPTERS.find(c => c.id === id);
+  const bonneReponse = ch.vf[i].ok;
+  bloc.classList.add("verrouille");
+  bloc.querySelectorAll(".answer-btn").forEach(b => {
+    const bVrai = b.dataset.choix === "1";
+    if(bVrai === bonneReponse) b.classList.add("correct");   /* bonne réponse en vert */
+    else if(bVrai === choixVrai) b.classList.add("faux");    /* choix faux en rouge */
+  });
+  bloc.querySelector(".explication").classList.add("visible");
+  const st = etatChapitre(id);
+  st.vfRepondu[i] = choixVrai;
+  ecrireEtat(majEtat(id, st));
+  majScoreVF(id);
+  rafraichirAccueilSiVisible();
+}
+
+function majScoreVF(id){
+  const pied = document.getElementById("pied-vf");
+  if(!pied) return;
+  const ch = CHAPTERS.find(c => c.id === id);
+  const st = etatChapitre(id);
+  const nbRepondu = Object.keys(st.vfRepondu).length;
+  const score = ch.vf.reduce((s, a, i) => s + (st.vfRepondu[i] === a.ok ? 1 : 0), 0);
+  let html = '<div class="score-final">Vrai / Faux : ' + score + ' / ' + ch.vf.length +
+    (nbRepondu < ch.vf.length ? '<br><small>(' + (ch.vf.length - nbRepondu) + ' affirmation(s) restante(s))</small>' : '') ;
+  if(nbRepondu >= ch.vf.length){
+    html += '<br><button class="btn btn-principal nav-btn" id="btn-refaire-vf" type="button">Refaire</button>';
+  }
+  html += '</div>';
+  pied.innerHTML = html;
+  const refaire = document.getElementById("btn-refaire-vf");
+  if(refaire){
+    refaire.addEventListener("click", () => {
+      const etat = lireEtat();
+      delete etat[id].vfRepondu;
+      ecrireEtat(etat);
+      const ancien = document.querySelector('#contenus [data-panneau="vf"]');
+      ancien.replaceWith(blocVF(chapitreCourant));
+      montrerOnglet("vf");
+    });
+  }
+}
+
+/* ---------- Onglet Flashcards ---------- */
+function blocFlash(ch){
+  const div = document.createElement("div");
+  div.className = "panneau";
+  div.dataset.panneau = "flash";
+  div.id = "panneau-flash";
+  const zone = document.createElement("div");
+  zone.className = "zone-cartes";
+  ch.cards.forEach((c, i) => {
+    const carte = document.createElement("div");
+    carte.className = "fcard";
+    carte.dataset.carte = i;
+    carte.innerHTML =
+      '<div class="fcard-inner">' +
+      '<div class="fcard-face fcard-avant">' + c.notion + '<div class="touche">Appuie pour révéler la définition</div></div>' +
+      '<div class="fcard-face fcard-arriere"><div class="notion">' + c.notion + '</div><div>' + c.def + '</div></div>' +
+      '</div>';
+    carte.addEventListener("click", () => {
+      carte.classList.toggle("flip");
+      if(carte.classList.contains("flip")){
+        const st = etatChapitre(ch.id);
+        st.cartesVues[i] = true;
+        ecrireEtat(majEtat(ch.id, st));
+        majInfoFlash(ch.id);
+        rafraichirAccueilSiVisible();
+      }
+    });
+    zone.appendChild(carte);
+  });
+  div.appendChild(zone);
+  const info = document.createElement("div");
+  info.id = "info-flash";
+  div.appendChild(info);
+  majInfoFlash(ch.id);
+  return div;
+}
+
+function majInfoFlash(id){
+  const info = document.getElementById("info-flash");
+  if(!info) return;
+  const ch = CHAPTERS.find(c => c.id === id);
+  const st = etatChapitre(id);
+  const vues = ch.cards.filter((c, i) => st.cartesVues[i]).length;
+  info.innerHTML = '<div class="score-final">Cartes retournées : ' + vues + ' / ' + ch.cards.length + '</div>';
+}
+
+/* ---------- Navigation ---------- */
+function rafraichirAccueilSiVisible(){
+  const accueil = document.getElementById("vue-accueil");
+  if(accueil.style.display !== "none"){
+    renduAccueil();
+  }
+}
+document.getElementById("btn-accueil").addEventListener("click", () => {
+  document.getElementById("vue-chapitre").style.display = "none";
+  document.getElementById("vue-accueil").style.display = "block";
+  renduAccueil();
+  window.scrollTo(0, 0);
+});
+
+/* ---------- Générateur d'icônes (au cas où les fichiers PNG manquent) ---------- */
+document.getElementById("btn-icônes").addEventListener("click", () => {
+  document.getElementById("aide-icônes").classList.add("visible");
+  [[192, "icon-192.png"], [512, "icon-512.png"]].forEach(([taille, nom]) => {
+    const cv = document.createElement("canvas");
+    cv.width = taille; cv.height = taille;
+    const ctx = cv.getContext("2d");
+    const S = taille;
+    ctx.fillStyle = "#faf7ef"; ctx.fillRect(0, 0, S, S);
+    ctx.strokeStyle = "#0f8b8d"; ctx.lineWidth = S * 0.11;
+    ctx.beginPath(); ctx.arc(S / 2, S / 2, S * 0.34, 0, 2 * Math.PI); ctx.stroke();
+    ctx.fillStyle = "#f77f00";
+    ctx.beginPath(); ctx.arc(S / 2, S / 2, S * 0.19, 0, 2 * Math.PI); ctx.fill();
+    const lien = document.createElement("a");
+    lien.href = cv.toDataURL("image/png");
+    lien.download = nom;
+    lien.click();
+  });
+});
+
+/* ---------- Démarrage ---------- */
+renduAccueil();
+
+/* ---------- Service worker (fonctionne hors connexion) ---------- */
+if("serviceWorker" in navigator){
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {
+      /* hors ligne complet disponible une fois l'app ouverte depuis son fichier */
+    });
+  });
+}
+</script>
+</body>
+</html>
